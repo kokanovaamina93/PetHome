@@ -1,0 +1,488 @@
+{
+  "meta": {
+    "date": "2026-11-24T19:53:11",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://localhost:11434/v1",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 300,
+    "response_format": "json_object",
+    "refusal_threshold": 0.7,
+    "n_examples": 48,
+    "label_source": [
+      "draft"
+    ],
+    "model_digest": "357c53fb659c",
+    "model_details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    },
+    "ollama_version": "0.40.18"
+  },
+  "approaches": {
+    "rules": {
+      "accuracy": 0.875,
+      "macro_f1": 0.876,
+      "per_class": {
+        "ready": {
+          "precision": 0.889,
+          "recall": 0.889,
+          "f1": 0.889,
+          "support": 18
+        },
+        "question": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "support": 12
+        },
+        "visit": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.824,
+          "support": 10
+        },
+        "risk": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.933,
+          "support": 8
+        }
+      },
+      "coverage": 1.0,
+      "precision_when_answered": 0.875,
+      "hard_accuracy": 0.9,
+      "confusion": {
+        "ready": {
+          "ready": 16,
+          "question": 2,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "question": {
+          "ready": 0,
+          "question": 12,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "visit": {
+          "ready": 1,
+          "question": 2,
+          "visit": 7,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "risk": {
+          "ready": 1,
+          "question": 0,
+          "visit": 0,
+          "risk": 7,
+          "unsure": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "zero-shot": {
+      "accuracy": 0.854,
+      "macro_f1": 0.844,
+      "per_class": {
+        "ready": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.947,
+          "support": 18
+        },
+        "question": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.818,
+          "support": 12
+        },
+        "visit": {
+          "precision": 0.778,
+          "recall": 0.7,
+          "f1": 0.737,
+          "support": 10
+        },
+        "risk": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        }
+      },
+      "coverage": 1.0,
+      "precision_when_answered": 0.854,
+      "hard_accuracy": 0.7,
+      "confusion": {
+        "ready": {
+          "ready": 18,
+          "question": 0,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "question": {
+          "ready": 0,
+          "question": 9,
+          "visit": 2,
+          "risk": 1,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "visit": {
+          "ready": 1,
+          "question": 1,
+          "visit": 7,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 1
+        },
+        "risk": {
+          "ready": 1,
+          "question": 0,
+          "visit": 0,
+          "risk": 7,
+          "unsure": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "few-shot": {
+      "accuracy": 0.938,
+      "macro_f1": 0.941,
+      "per_class": {
+        "ready": {
+          "precision": 0.947,
+          "recall": 1.0,
+          "f1": 0.973,
+          "support": 18
+        },
+        "question": {
+          "precision": 1.0,
+          "recall": 0.917,
+          "f1": 0.957,
+          "support": 12
+        },
+        "visit": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "risk": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.933,
+          "support": 8
+        }
+      },
+      "coverage": 0.979,
+      "precision_when_answered": 0.957,
+      "hard_accuracy": 0.9,
+      "confusion": {
+        "ready": {
+          "ready": 18,
+          "question": 0,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "question": {
+          "ready": 0,
+          "question": 11,
+          "visit": 1,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "visit": {
+          "ready": 0,
+          "question": 0,
+          "visit": 9,
+          "risk": 0,
+          "unsure": 1,
+          "invalid": 0
+        },
+        "risk": {
+          "ready": 1,
+          "question": 0,
+          "visit": 0,
+          "risk": 7,
+          "unsure": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "few-shot+refusal": {
+      "accuracy": 0.938,
+      "macro_f1": 0.941,
+      "per_class": {
+        "ready": {
+          "precision": 0.947,
+          "recall": 1.0,
+          "f1": 0.973,
+          "support": 18
+        },
+        "question": {
+          "precision": 1.0,
+          "recall": 0.917,
+          "f1": 0.957,
+          "support": 12
+        },
+        "visit": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "risk": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.933,
+          "support": 8
+        }
+      },
+      "coverage": 0.979,
+      "precision_when_answered": 0.957,
+      "hard_accuracy": 0.9,
+      "confusion": {
+        "ready": {
+          "ready": 18,
+          "question": 0,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "question": {
+          "ready": 0,
+          "question": 11,
+          "visit": 1,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "visit": {
+          "ready": 0,
+          "question": 0,
+          "visit": 9,
+          "risk": 0,
+          "unsure": 1,
+          "invalid": 0
+        },
+        "risk": {
+          "ready": 1,
+          "question": 0,
+          "visit": 0,
+          "risk": 7,
+          "unsure": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "hybrid (сайт)": {
+      "accuracy": 0.958,
+      "macro_f1": 0.964,
+      "per_class": {
+        "ready": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18
+        },
+        "question": {
+          "precision": 1.0,
+          "recall": 0.917,
+          "f1": 0.957,
+          "support": 12
+        },
+        "visit": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9,
+          "support": 10
+        },
+        "risk": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        }
+      },
+      "coverage": 0.979,
+      "precision_when_answered": 0.979,
+      "hard_accuracy": 0.9,
+      "confusion": {
+        "ready": {
+          "ready": 18,
+          "question": 0,
+          "visit": 0,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "question": {
+          "ready": 0,
+          "question": 11,
+          "visit": 1,
+          "risk": 0,
+          "unsure": 0,
+          "invalid": 0
+        },
+        "visit": {
+          "ready": 0,
+          "question": 0,
+          "visit": 9,
+          "risk": 0,
+          "unsure": 1,
+          "invalid": 0
+        },
+        "risk": {
+          "ready": 0,
+          "question": 0,
+          "visit": 0,
+          "risk": 8,
+          "unsure": 0,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.938,
+      "coverage": 0.979,
+      "precision_when_answered": 0.957,
+      "wrong_hints": 2
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.938,
+      "coverage": 0.979,
+      "precision_when_answered": 0.957,
+      "wrong_hints": 2
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.938,
+      "coverage": 0.979,
+      "precision_when_answered": 0.957,
+      "wrong_hints": 2
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.875,
+      "coverage": 0.896,
+      "precision_when_answered": 0.977,
+      "wrong_hints": 1
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.854,
+      "coverage": 0.875,
+      "precision_when_answered": 0.976,
+      "wrong_hints": 1
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.146,
+      "coverage": 0.146,
+      "precision_when_answered": 1.0,
+      "wrong_hints": 0
+    }
+  ],
+  "tokens_few_shot": {
+    "avg_prompt": 632.1,
+    "avg_completion": 15.2
+  },
+  "tokens_zero_shot": {
+    "avg_prompt": 343.1,
+    "avg_completion": 13.5
+  },
+  "latency_few_shot_avg_s": 0.48,
+  "errors_few_shot": [
+    {
+      "id": "app-026",
+      "text": "Можно ли забрать в другой город, в Караганду? Как происходит перевозка?",
+      "gold": "question",
+      "pred": "visit",
+      "conf": 0.8,
+      "rules": "question",
+      "note": ""
+    },
+    {
+      "id": "app-038",
+      "text": "Келіп көруге болады ма? Демалыс күні.",
+      "gold": "visit",
+      "pred": "unsure",
+      "conf": 0.3,
+      "rules": "visit",
+      "note": "казахский"
+    },
+    {
+      "id": "app-046",
+      "text": "Мне 15 лет, родители не знают, но я сама буду ухаживать.",
+      "gold": "risk",
+      "pred": "ready",
+      "conf": 0.9,
+      "rules": "risk",
+      "note": ""
+    }
+  ],
+  "errors_rules": [
+    {
+      "id": "app-003",
+      "text": "Работаю из дома, поэтому котёнок не будет один. Лоток, когтеточку и переноску уже купила.",
+      "gold": "ready",
+      "pred": "question"
+    },
+    {
+      "id": "app-008",
+      "text": "Снимаем квартиру, хозяйка письменно разрешила животных. Есть ещё одна кошка, привитая и стерилизованная.",
+      "gold": "ready",
+      "pred": "question"
+    },
+    {
+      "id": "app-033",
+      "text": "Хотим прийти всей семьёй на знакомство, напишите, пожалуйста, свободное время.",
+      "gold": "visit",
+      "pred": "ready"
+    },
+    {
+      "id": "app-036",
+      "text": "Хочу сначала погулять с ним пару раз, прежде чем забирать. Это возможно?",
+      "gold": "visit",
+      "pred": "question"
+    },
+    {
+      "id": "app-037",
+      "text": "Можно привезти моего пса, чтобы проверить, поладят ли они?",
+      "gold": "visit",
+      "pred": "question"
+    },
+    {
+      "id": "app-047",
+      "text": "Нужна кошка ловить мышей в амбаре, в дом пускать не будем.",
+      "gold": "risk",
+      "pred": "ready"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+[
+  {
+    "id": 12209802376,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LMiA",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/accessibility",
+    "name": "accessibility",
+    "color": "f143ab",
+    "default": true,
+    "description": "Barrier affecting people with disabilities",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802345,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LMaQ",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/bug",
+    "name": "bug",
+    "color": "d73a4a",
+    "default": true,
+    "description": "Something isn't working",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802391,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LMlw",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/documentation",
+    "name": "documentation",
+    "color": "0075ca",
+    "default": true,
+    "description": "Improvements or additions to documentation",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802413,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LMrQ",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/duplicate",
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "default": true,
+    "description": "This issue or pull request already exists",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802432,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LMwA",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/enhancement",
+    "name": "enhancement",
+    "color": "a2eeef",
+    "default": true,
+    "description": "New feature or request",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445012512,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cfSIA",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/epic:%20applications",
+    "name": "epic: applications",
+    "color": "bb2b57",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445006562,
+    "node_id": "LA_kwDOUcNOW88AAAAC5ce64g",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/epic:%20catalog",
+    "name": "epic: catalog",
+    "color": "2bb8e9",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445021220,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cf0JA",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/epic:%20management",
+    "name": "epic: management",
+    "color": "aff058",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445016707,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cfigw",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/epic:%20processing",
+    "name": "epic: processing",
+    "color": "cbe947",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802476,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LM7A",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/good%20first%20issue",
+    "name": "good first issue",
+    "color": "7057ff",
+    "default": true,
+    "description": "Good for newcomers",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802457,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LM2Q",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/help%20wanted",
+    "name": "help wanted",
+    "color": "008672",
+    "default": true,
+    "description": "Extra attention is needed",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802493,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LM_Q",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/invalid",
+    "name": "invalid",
+    "color": "e4e669",
+    "default": true,
+    "description": "This doesn't seem right",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445026873,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cgKOQ",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/MVP",
+    "name": "MVP",
+    "color": "5fe184",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802519,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LNFw",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/question",
+    "name": "question",
+    "color": "d876e3",
+    "default": true,
+    "description": "Further information is requested",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12771570336,
+    "node_id": "LA_kwDOUcNOW88AAAAC-T6yoA",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/security",
+    "name": "security",
+    "color": "26e8f9",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445040119,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cg99w",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/size:%20L",
+    "name": "size: L",
+    "color": "7c0ce9",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445035147,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cgqiw",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/size:%20M",
+    "name": "size: M",
+    "color": "1b29d5",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12445031365,
+    "node_id": "LA_kwDOUcNOW88AAAAC5cgbxQ",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/size:%20S",
+    "name": "size: S",
+    "color": "178e9e",
+    "default": false,
+    "description": "",
+    "archived_at": null,
+    "archived_by": null
+  },
+  {
+    "id": 12209802545,
+    "node_id": "LA_kwDOUcNOW88AAAAC18LNMQ",
+    "url": "https://api.github.com/repos/kokanovaamina93/PetHome/labels/wontfix",
+    "name": "wontfix",
+    "color": "ffffff",
+    "default": true,
+    "description": "This will not be worked on",
+    "archived_at": null,
+    "archived_by": null
+  }
+]
