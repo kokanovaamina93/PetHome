@@ -7,6 +7,12 @@
 name: PetHome AI Quality Report (LZ13)
 
 on:
+  # проверочные запуски из ветки ЛЗ 13 (до слияния в main кнопка Run workflow недоступна)
+  push:
+    branches: [lab13-ai-quality-manager]
+    paths:
+      - 'lab13_ai_quality_manager/**'
+      - '.github/workflows/weekly-status.yml'
   schedule:
     - cron: '0 10 * * 5'      # каждую пятницу 10:00 UTC
   workflow_dispatch:           # кнопка Run workflow
