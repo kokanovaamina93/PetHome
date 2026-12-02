@@ -165,7 +165,7 @@ def build_docx(d):
     man = sav["manual"]
     if man:
         table(doc, ["№", "Сипаттама", "Минут", "Күні", "Ескерту"],
-              [[i + 1, m["label"], num(m["minutes"]), m["entry_date"], m["note"] or ""] for i, m in enumerate(man)], [1, 6, 2, 2.5, 5.5])
+              [[i + 1, m["label"].strip(), num(m["minutes"]), m["entry_date"], m["note"] or ""] for i, m in enumerate(man)], [1, 6, 2, 2.5, 5.5])
         para(doc, f"Орташа қолмен дайындау уақыты: {num(sav['manual_avg_min'])} мин.")
     if len(man) < 3:
         para(doc, f"Өлшеулер саны: {len(man)} / 3. Қолмен өлшеулерді орындаушы өзі жүргізеді және Time Savings бетіне енгізеді — "
@@ -326,7 +326,10 @@ def build_docx(d):
     ]
     table(doc, ["Көрсеткіш", "Мән", "Ескерту"], rows, [5, 4, 8])
     if sav.get("missing"):
-        para(doc, "Есептеу аяқталмаған: " + "; ".join(sav["missing"]) + ". Мәндер ойдан шығарылмайды — өлшеулер енгізілгеннен кейін құжат қайта жиналады.",
+        kz_missing = [m.replace("нет утверждённого отчёта с замером времени проверки",
+                                 "тексеру уақыты таймермен өлшенген бекітілген есеп жоқ")
+                       .replace("ручные замеры", "қолмен өлшеулер").replace(" из ", " / ") for m in sav["missing"]]
+        para(doc, "Есептеу аяқталмаған: " + "; ".join(kz_missing) + ". Мәндер ойдан шығарылмайды — өлшеулер енгізілгеннен кейін құжат қайта жиналады.",
              bold=True, color=(0xB0, 0x30, 0x30))
 
     # 14
@@ -441,10 +444,10 @@ def build_time(d):
     wb = Workbook()
     ws = wb.active
     ws.title = "Өлшеулер"
-    rows = [["Қолмен", m["label"], m["minutes"], m["entry_date"], m["note"] or ""] for m in sav["manual"]]
+    rows = [["Қолмен", m["label"].strip(), m["minutes"], m["entry_date"], m["note"] or ""] for m in sav["manual"]]
     for i in range(len(sav["manual"]), 3):
         rows.append(["Қолмен", f"{i + 1}-өлшеу — күтілуде (орындаушы енгізеді)", None, None, ""])
-    rows += [["Әзірлеу", x["label"], x["minutes"], x["entry_date"], x["note"] or ""] for x in sav["dev"]]
+    rows += [["Әзірлеу", x["label"].strip(), x["minutes"], x["entry_date"], x["note"] or ""] for x in sav["dev"]]
     if not sav["dev"]:
         rows.append(["Әзірлеу", "Әзірлеу уақыты — күтілуде (орындаушы енгізеді)", None, None, ""])
     for r in db.rows("SELECT id, period_id, prompt_version, gen_seconds, review_seconds, fix_seconds, status FROM reports ORDER BY id"):
