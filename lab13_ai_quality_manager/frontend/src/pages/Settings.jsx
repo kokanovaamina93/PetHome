@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, Github, Server, ShieldOff, XCircle, Workflow } from 'lucide-react'
+import { CheckCircle2, Github, Server, ShieldOff, Users, XCircle, Workflow } from 'lucide-react'
 import { api } from '../api'
 import { Card, Loading, Page, Src, useApi } from '../components/ui'
 
@@ -40,15 +40,28 @@ export default function Settings() {
               <dl className="space-y-2 text-sm">
                 <div>Workflow: <code>{s.automation.workflow}</code></div>
                 <div>Расписание: {s.automation.schedule}</div>
-                <div>Runner: <select className="input inline-block w-auto" value={s.automation.runner} onChange={(e) => put({ runner: e.target.value })}>
-                  <option value="github-hosted">GitHub-hosted (Ollama ставится в CI)</option><option value="self-hosted">Self-hosted (MacBook с локальной Ollama)</option></select></div>
+                <div>Runner: GitHub-hosted (ubuntu-latest), Ollama и qwen2.5:3b устанавливаются в CI</div>
+                <div>Токен: только встроенный <code>GITHUB_TOKEN</code>, права — чтение</div>
               </dl>
-              <p className="mt-3 text-xs text-slate-400">GitHub-hosted runner не видит Ollama на MacBook, поэтому workflow сам устанавливает Ollama и скачивает qwen2.5:3b в CI. Вариант self-hosted описан в README (метка runner <code>pethome-ollama</code>). Выбор здесь — для документации команды; в workflow он задаётся переменной репозитория <code>RUNNER</code>.</p>
+              <p className="mt-3 text-xs text-slate-400">Полный отчёт выводится на странице Summary запуска; Word, Markdown и JSON — в Artifacts (30 дней). Расписание и кнопка Run workflow работают после слияния PR #51 в main.</p>
             </Card>
             <Card title={<span className="flex items-center gap-2"><ShieldOff size={16} /> Данные, запрещённые к передаче модели</span>}>
               <ul className="max-h-80 space-y-2 overflow-auto text-xs">{s.forbidden.map((f) => <li key={f.category}><b className="text-slate-100">{f.category}</b> <span className="text-slate-500">({f.examples})</span><div className="text-slate-400">{f.reason}</div></li>)}</ul>
               <p className="mt-2 text-xs text-slate-400">Перед отправкой модели заголовки задач очищаются от секретов, персональных данных и фрагментов-инструкций (prompt injection).</p>
             </Card>
+            {s.team && <Card title={<span className="flex items-center gap-2"><Users size={16} /> Команда ЛЗ 13</span>}>
+              <p className="text-sm">Выполнили: {s.team.members.join(', ')} ({s.team.group})</p>
+              <table className="tbl mt-3"><thead><tr><th>Роль</th><th>Участник</th></tr></thead>
+                <tbody>{s.team.roles.map((r) => <tr key={r.role}><td>{r.role}</td><td>{r.person}</td></tr>)}</tbody></table>
+              <p className="mt-2 text-xs text-slate-400">{s.team.scope}</p>
+            </Card>}
+            {s.review_status && <Card title="Статус проверки отчётов человеком">
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li>{s.review_status.verdicts_source}</li>
+                <li>{s.review_status.prompt_choice}</li>
+                <li className="text-amber-200">{s.review_status.approval}</li>
+              </ul>
+            </Card>}
           </div>
         </>}
       </Loading>

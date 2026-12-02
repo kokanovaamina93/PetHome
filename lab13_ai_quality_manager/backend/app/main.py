@@ -336,6 +336,8 @@ def settings():
             "runner": db.get_setting("runner", "github-hosted"),
         },
         "forbidden": FORBIDDEN_CATEGORIES,
+        "team": service.json_setting("team"),
+        "review_status": service.json_setting("review_status"),
     }
 
 

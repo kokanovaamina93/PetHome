@@ -41,6 +41,17 @@ export default function Savings() {
             <Kpi label="Чистая экономия на отчёт" value={ready ? `${fmt(s.net_saving_min, 1)} мин` : '—'} sub={ready ? `${fmt(s.saving_pct, 1)} %` : ''} tone={ready ? (neg ? 'bad' : 'good') : undefined} />
             <Kpi label="Окупаемость" value={ready && s.payback_reports != null ? `${fmt(s.payback_reports, 1)} отч.` : ready ? 'нет' : '—'} sub={s.dev_hours != null ? `разработка ${s.dev_hours} ч; ${ready && s.payback_weeks != null ? `${s.payback_weeks} нед.` : ''}` : 'введите время разработки'} tone={ready && neg ? 'bad' : undefined} />
           </div>
+          {s.review_status && <div className="card space-y-1 text-sm text-slate-300">
+            <div className="font-medium text-slate-100">Статус замеров (записано {s.review_status.recorded})</div>
+            <div>{s.review_status.manual_context}</div>
+            <div className="text-amber-200">Проверка: {s.review_status.review_reason}</div>
+            <div className="text-amber-200">Правка: {s.review_status.fix_reason}</div>
+            <div className="text-amber-200">{s.review_status.approval}</div>
+          </div>}
+          {!ready && s.breakeven_review_fix_min != null && <div className="card text-sm text-slate-200">
+            Порог без выдуманных значений: среднее вручную {fmt(s.manual_avg_min, 1)} мин − генерация {fmt(s.gen_min, 2)} мин = <b>{fmt(s.breakeven_review_fix_min, 1)} мин</b>.
+            Автоматизация даёт экономию, только если проверка и правка одного черновика вместе занимают меньше этого времени.
+          </div>}
           {ready && <div className={`card text-sm ${neg ? 'text-rose-200' : 'text-slate-200'}`}>{s.payback_note}</div>}
           {ready && <Card title="Минут на один отчёт">
             <div className="h-56"><ResponsiveContainer>

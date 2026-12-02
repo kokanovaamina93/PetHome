@@ -134,6 +134,15 @@ def compare_prompts() -> dict:
     return res
 
 
+def json_setting(key: str):
+    """Значение настройки, сохранённое как JSON (команда, статус проверки); None, если не задано."""
+    raw = db.get_setting(key)
+    try:
+        return json.loads(raw) if raw else None
+    except ValueError:
+        return None
+
+
 def savings() -> dict:
     manual = db.rows("SELECT * FROM time_entries WHERE kind='manual' ORDER BY id")
     dev = db.rows("SELECT * FROM time_entries WHERE kind='dev' ORDER BY id")
@@ -141,12 +150,16 @@ def savings() -> dict:
                        "WHERE status='approved' AND review_seconds > 0")
     gen_all = [r["gen_seconds"] for r in db.rows("SELECT gen_seconds FROM reports WHERE gen_seconds IS NOT NULL")]
     out: dict = {"manual": manual, "dev": dev, "approved_reports": len(approved),
+                 "review_status": json_setting("review_status"),
                  "manual_needed": max(0, 3 - len(manual))}
     out["manual_avg_min"] = round(mean(m["minutes"] for m in manual), 1) if manual else None
     out["gen_min"] = round(mean(gen_all) / 60, 2) if gen_all else None
     out["review_min"] = round(mean(r["review_seconds"] for r in approved) / 60, 1) if approved else None
     out["fix_min"] = round(mean(r["fix_seconds"] for r in approved) / 60, 1) if approved else None
     out["dev_hours"] = round(sum(d["minutes"] for d in dev) / 60, 1) if dev else None
+    if out["manual_avg_min"] is not None and out["gen_min"] is not None:
+        # Порог без выдуманных значений: экономия > 0 только если проверка + правка короче этого времени
+        out["breakeven_review_fix_min"] = round(out["manual_avg_min"] - out["gen_min"], 1)
     ready = len(manual) >= 3 and approved and gen_all
     if ready:
         ai = out["gen_min"] + out["review_min"] + out["fix_min"]
