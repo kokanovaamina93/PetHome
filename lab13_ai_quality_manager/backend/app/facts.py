@@ -136,7 +136,7 @@ def build_facts(period: config.Period, *, run_tests: bool = True) -> dict:
                  "показывает только факт смены статуса, но не его значение; история значений через API "
                  "недоступна, поэтому состояние на конец прошлого периода восстановить нельзя.")
     # Текущие статусы доски применимы только к периоду, который включает момент загрузки.
-    proj_fresh = bool(project) and _in(_dt(project["fetched_utc"]), p)
+    proj_fresh = bool(project) and bool(project.get("data")) and _in(_dt(project["fetched_utc"]), p)
     if project and proj_fresh:
         inprog = [x for x in project["data"] if (x["status"] or "").lower() in ("in progress", "в работе")]
         blocked = [x for x in project["data"] if "block" in (x["status"] or "").lower() or "заблок" in (x["status"] or "").lower()]
@@ -181,8 +181,11 @@ def build_facts(period: config.Period, *, run_tests: bool = True) -> dict:
     p_runs = [r for r in runs if _in(_dt(r["created_at"]), p)]
     ok = [r for r in p_runs if r["conclusion"] == "success"]
     bad = [r for r in p_runs if r["conclusion"] == "failure"]
+    done = [r for r in p_runs if r.get("status") == "completed"]
+    running = len(p_runs) - len(done)
     fb.add("ci_runs", "Запуски GitHub Actions за период", len(p_runs), f"{R}/actions",
-           "GitHub REST /actions/runs, created_at", unit="шт.", group="CI/CD")
+           "GitHub REST /actions/runs, created_at", unit="шт.", group="CI/CD",
+           note=f"Из них не завершены на момент загрузки: {running}" if running else "")
     fb.add("ci_success", "Успешные запуски GitHub Actions", len(ok), f"{R}/actions?query=is:success",
            "conclusion = success", unit="шт.", group="CI/CD")
     fb.add("ci_failure", "Неуспешные запуски GitHub Actions", len(bad), f"{R}/actions?query=is:failure",
@@ -190,7 +193,7 @@ def build_facts(period: config.Period, *, run_tests: bool = True) -> dict:
            items=[{"ref": f"run {r['id']}", "title": r["name"], "url": r["html_url"],
                    "date": _fmt_date(_dt(r['created_at']))} for r in bad])
     fb.add("ci_success_rate", "Доля успешных запусков GitHub Actions",
-           round(100 * len(ok) / len(p_runs), 1) if p_runs else NO_DATA, f"{R}/actions",
+           round(100 * len(ok) / len(done), 1) if done else NO_DATA, f"{R}/actions",
            "успешные / все завершённые × 100", unit="%", group="CI/CD")
     by_wf = Counter((r["name"], r["conclusion"]) for r in p_runs)
     wf_items = [{"ref": name, "title": f"{concl}: {n}"} for (name, concl), n in sorted(by_wf.items())]

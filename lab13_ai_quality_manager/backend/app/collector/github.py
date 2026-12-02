@@ -285,5 +285,9 @@ def fetch_project_statuses() -> dict:
             after = iss["pageInfo"]["endCursor"]
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": str(exc)[:300]}
+    if not result:
+        # Встроенный GITHUB_TOKEN не видит пользовательскую доску Projects v2 и возвращает
+        # пустой список без ошибки. Пустой ответ ≠ «0 задач в работе» — считаем доску недоступной.
+        return {"ok": False, "error": "элементы доски Projects не видны токену (нужен scope read:project)"}
     _write_cache("project_status", "graphql", result, None)
     return {"ok": True, "count": len(result)}
