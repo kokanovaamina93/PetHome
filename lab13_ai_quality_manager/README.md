@@ -66,17 +66,22 @@ reports/verification/ фактілерді тәуелсіз қайта есеп�
 
 ## GitHub Actions
 
-`.github/workflows/weekly-status.yml`: әр жұма 10:00 UTC (`cron: '0 10 * * 5'`) және қолмен (`workflow_dispatch`).
-GitHub-hosted runner MacBook-тағы Ollama-ны көрмейді, сондықтан әдепкі нұсқада Ollama CI ішінде орнатылады
-және `qwen2.5:3b` жүктеледі (модель `actions/cache` арқылы кэштеледі). Нәтиже — workflow артефакті.
+Репозиторийде workflow түбірдегі `.github/workflows/weekly-status.yml` файлында, модуль — `lab13_ai_quality_manager/` қалтасында
+(PetHome сайты, Vercel, Render, PostgreSQL және бар workflow-лар өзгертілмеген). Бұл қалтадағы `.github/workflows/weekly-status.yml` — сол файлдың көшірмесі.
 
-Self-hosted нұсқа (MacBook, жергілікті Ollama):
-1. Репозиторий → Settings → Actions → Runners → New self-hosted runner (macOS) нұсқаулығын орындаңыз,
-   runner-ге `pethome-ollama` белгісін қосыңыз.
-2. Репозиторий айнымалысы `RUNNER = self-hosted` (Settings → Secrets and variables → Actions → Variables).
-3. Қауіпсіздік: self-hosted runner-ді тек жеке репозиторийде немесе fork-тардан PR іске қосуға тыйым салынған жағдайда қолданыңыз.
+* Іске қосу: әр жұма 10:00 UTC (`cron: '0 10 * * 5'`), қолмен (`workflow_dispatch`, кезең WEEK/S1/S2 және промпт V1/V2 таңдалады)
+  және `lab13-ai-quality-manager` тармағына push.
+* Ollama GitHub-hosted runner-де орнатылады, `qwen2.5:3b` жүктеледі және `actions/cache` арқылы кэштеледі.
+* Токен: тек кіріктірілген `GITHUB_TOKEN` (`permissions` — барлығы `read`). Қосымша құпия қажет емес, кодта құпия жоқ.
+  `GITHUB_TOKEN` GitHub Projects тақтасын көрмейді, сондықтан «In Progress / Blocked» CI-да «нет данных» болады.
+* Нәтиже: артефакт `pethome-quality-report-<нөмір>` (md, docx, facts.json, auto_flags.json, SUMMARY.md), 30 күн сақталады;
+  SUMMARY іске қосу бетіне (Job summary) шығады.
 
-Токен: `GH_TOKEN` репозиторий құпияларында (Settings → Secrets). Ол болмаса `github.token` қолданылады. Кодта құпия жоқ.
+Кесте мен «Run workflow» батырмасы workflow `main` тармағында болғанда ғана жұмыс істейді. `main` ережелері: PR,
+басқа қатысушының 1 бекітуі және «Check PetHome» тексерісі. Сондықтан модуль PR #51 арқылы ұсынылды:
+https://github.com/kokanovaamina93/PetHome/pull/51
+
+Нақты іске қосулар — Тапсыру/ ішіндегі Word есептің 8-бөлімінде.
 
 ## Эксперимент және тексеру
 

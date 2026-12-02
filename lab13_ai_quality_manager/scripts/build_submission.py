@@ -227,14 +227,24 @@ def build_docx(d):
 
     # 8
     doc.add_heading("8. Кесте бойынша іске қосу (GitHub Actions)", 1)
+    ci = json.loads((ROOT / "docs/verification/ci_runs.json").read_text(encoding="utf-8"))
     bullets(doc, [
-        "Файл: .github/workflows/weekly-status.yml; cron '0 10 * * 5' (әр жұма 10:00 UTC) және workflow_dispatch (қолмен, кезең мен промптты таңдауға болады).",
-        "GitHub-hosted runner MacBook-тағы Ollama-ға қол жеткізе алмайды. Сондықтан әдепкі нұсқада Ollama CI ішінде орнатылады, qwen2.5:3b жүктеледі (actions/cache арқылы кэштеледі).",
-        "Балама: self-hosted runner (MacBook, белгісі pethome-ollama) — репозиторий айнымалысы RUNNER=self-hosted. Қауіпсіздік үшін тек жеке репозиторийде.",
-        "Токен: secrets.GH_TOKEN, ол болмаса github.token; кодта құпия жоқ, permissions: contents: read.",
-        "Нәтиже: артефакт pethome-quality-report-<нөмір> (md, docx, facts.json, auto_flags.json, SUMMARY.md), 30 күн сақталады; SUMMARY іске қосу бетіне шығады.",
-        "Жергілікті тексерілді: scripts/weekly_status.py ағымдағы апта үшін черновик жасады. Workflow-дың GitHub-тағы іске қосылуы модуль репозиторийге жүктелгеннен кейін тексеріледі.",
+        f"Репозиторий: {REPO}; модуль — {ci['folder']}/ қалтасында, workflow — {ci['workflow_file']}. "
+        "PetHome сайты, Vercel, Render, PostgreSQL және бар workflow-лар өзгертілмеген.",
+        "Триггерлер: cron '0 10 * * 5' (әр жұма 10:00 UTC), workflow_dispatch (кезең WEEK/S1/S2, промпт V1/V2) және "
+        f"{ci['branch']} тармағына push.",
+        "Ollama GitHub-hosted runner-де (ubuntu-latest) орнатылады, qwen2.5:3b жүктеледі және actions/cache арқылы кэштеледі.",
+        "Токен: тек кіріктірілген GITHUB_TOKEN, permissions барлығы read; қосымша құпия қажет емес, кодта құпия жоқ.",
+        "Нәтиже: артефакт pethome-quality-report-<нөмір> (md, docx, facts.json, auto_flags.json, SUMMARY.md), 30 күн сақталады; "
+        "SUMMARY іске қосу бетіне (Job summary) шығады.",
     ])
+    para(doc, "GitHub Actions-тағы нақты іске қосулар:", bold=True, size=11)
+    table(doc, ["№", "Оқиға", "Коммит", "Нәтиже", "Ұзақтығы", "Генерация, с", "Артефакт", "Сілтеме"],
+          [[r["run_number"], r["event"], r["sha"], r["conclusion"], r["duration"], num(r["gen_seconds"], 2),
+            f"{r['artifact']} ({r['artifact_kb']} КБ)", r["url"]] for r in ci["runs"]],
+          [0.8, 1.3, 1.5, 1.5, 1.6, 1.8, 3.8, 5.2])
+    bullets(doc, ci["findings"])
+    para(doc, ci["merge_note"], size=11)
 
     # 9
     doc.add_heading("9. Екі өткен кезеңнің деректерінде іске қосу", 1)
