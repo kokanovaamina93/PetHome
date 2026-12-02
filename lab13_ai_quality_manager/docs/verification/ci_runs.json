@@ -1,0 +1,24 @@
+{
+  "folder": "lab13_ai_quality_manager",
+  "workflow_file": ".github/workflows/weekly-status.yml",
+  "branch": "lab13-ai-quality-manager",
+  "pr": "https://github.com/kokanovaamina93/PetHome/pull/51",
+  "runs": [
+    {"run_number": 1, "event": "push", "sha": "a995632", "conclusion": "success", "duration": "3 мин 00 с",
+     "gen_seconds": 84.72, "artifact": "pethome-quality-report-1", "artifact_kb": 43,
+     "url": "https://github.com/kokanovaamina93/PetHome/actions/runs/46851202687"},
+    {"run_number": 2, "event": "push", "sha": "325f687", "conclusion": "failure", "duration": "1 мин 29 с",
+     "gen_seconds": null, "artifact": "ollama-log-2", "artifact_kb": 1,
+     "url": "https://github.com/kokanovaamina93/PetHome/actions/runs/46851960872"},
+    {"run_number": 3, "event": "push", "sha": "fc10781", "conclusion": "success", "duration": "4 мин 47 с",
+     "gen_seconds": 148.23, "artifact": "pethome-quality-report-3", "artifact_kb": 43,
+     "url": "https://github.com/kokanovaamina93/PetHome/actions/runs/46852382114"}
+  ],
+  "findings": [
+    "№1 артефактын тексеру кезінде 2 қате табылды: (1) GITHUB_TOKEN GitHub Projects тақтасын көрмейді, GraphQL қатесіз бос тізім қайтарады — «In Progress» және «Blocked» жалған 0 болып шықты; (2) сәттілік үлесі (F15) әлі аяқталмаған workflow-дың өзін бөлгішке қосты (7/8 = 87,5 %). Түзету: бос жауап → «нет данных», үлес тек аяқталған іске қосулар бойынша.",
+    "№2 сәтсіз аяқталды: TypeError — жұмыс істеп тұрған іске қосудың conclusion = None мәнін 'success' жолымен сұрыптау мүмкін емес. Лог оқылды, run_outcome() функциясы және регрессиялық тест қосылды.",
+    "№3 сәтті: апта 30.11–02.12.2026, 12 іске қосу (1 аяқталмаған), 10 сәтті, 1 сәтсіз (№2), үлес 90,9 %; F06/F07 — «нет данных»; черновик 262 сөз, 30 бекіту, 1 автобелгі. Есеп адаммен тексерілмеген (черновик).",
+    "S1/S2 эксперимент нәтижелері өзгермеді: verify_primary.py — 0 сәйкессіздік."
+  ],
+  "merge_note": "Кесте (cron) мен «Run workflow» батырмасы workflow main тармағында болғанда ғана іске қосылады. main ережелері PR, басқа қатысушының 1 бекітуін және «Check PetHome» тексерісін талап етеді; PR #51 (https://github.com/kokanovaamina93/PetHome/pull/51) — «Check PetHome» сәтті, бекіту күтілуде."
+}

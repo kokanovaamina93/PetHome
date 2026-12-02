@@ -1,0 +1,585 @@
+{
+ "period": {
+  "id": "W_20261130",
+  "title": "Неделя 30.11–02.12.2026",
+  "start": "2026-11-30",
+  "end": "2026-12-02",
+  "note": "Еженедельный отчёт: с понедельника по день запуска (UTC+5)."
+ },
+ "generated_utc": "2026-12-02T09:58:24+00:00",
+ "github_fetched_utc": "2026-12-02T09:58:16+00:00",
+ "repo": "https://github.com/kokanovaamina93/PetHome",
+ "facts": [
+  {
+   "id": "F01",
+   "key": "issues_created",
+   "group": "Задачи",
+   "label": "Задачи (issues), созданные за период",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues?q=is:issue+created:2026-11-30..2026-12-02",
+   "method": "GitHub REST /issues (без pull requests), created_at в границах периода (UTC+5)",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F02",
+   "key": "issues_closed",
+   "group": "Задачи",
+   "label": "Задачи, закрытые за период",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues?q=is:issue+closed:2026-11-30..2026-12-02",
+   "method": "События closed из /issues/events и closed_at в границах периода",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F03",
+   "key": "issues_open_end",
+   "group": "Задачи",
+   "label": "Открытые задачи на конец периода (02.12.2026)",
+   "value": 13,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "#7",
+     "title": "Добавить фильтрацию животных",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/7"
+    },
+    {
+     "ref": "#9",
+     "title": "Добавить просмотр заявок сотрудником",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/9"
+    },
+    {
+     "ref": "#10",
+     "title": "Реализовать изменение статуса заявки",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/10"
+    },
+    {
+     "ref": "#11",
+     "title": "Добавить комментарии сотрудника",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/11"
+    },
+    {
+     "ref": "#12",
+     "title": "Добавить уведомление о статусе заявки",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/12"
+    },
+    {
+     "ref": "#16",
+     "title": "Провести тестирование основного сценария",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/16"
+    },
+    {
+     "ref": "#30",
+     "title": "PET-14 Одобрение или отклонение заявки",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/30"
+    },
+    {
+     "ref": "#32",
+     "title": "PET-16 Редактирование карточки животного",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/32"
+    },
+    {
+     "ref": "#33",
+     "title": "PET-17 Управление ролями пользователей",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/33"
+    },
+    {
+     "ref": "#35",
+     "title": "[TECH] SEC-01: Проверка авторизации и прав доступа в FastAPI",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/35"
+    },
+    {
+     "ref": "#36",
+     "title": "[TECH] SEC-02: Проверка защиты персональных данных PetHome",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/36"
+    },
+    {
+     "ref": "#37",
+     "title": "[TECH] SEC-03: Проверка журнала аудита и истории изменений заявок",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/37"
+    },
+    {
+     "ref": "#46",
+     "title": "[INC-01] Настроить уведомления Uptime Kuma[TECH]",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/46"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues",
+   "method": "Состояние восстановлено по событиям closed/reopened до конца периода",
+   "reliability": "восстановлено по истории событий",
+   "note": ""
+  },
+  {
+   "id": "F04",
+   "key": "security_open_end",
+   "group": "Задачи",
+   "label": "Открытые задачи с меткой security на конец периода",
+   "value": 3,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "#37",
+     "title": "[TECH] SEC-03: Проверка журнала аудита и истории изменений заявок",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/37"
+    },
+    {
+     "ref": "#36",
+     "title": "[TECH] SEC-02: Проверка защиты персональных данных PetHome",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/36"
+    },
+    {
+     "ref": "#35",
+     "title": "[TECH] SEC-01: Проверка авторизации и прав доступа в FastAPI",
+     "url": "https://github.com/kokanovaamina93/PetHome/issues/35"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues?q=is:issue+label:security",
+   "method": "Метки восстановлены по событиям labeled/unlabeled",
+   "reliability": "восстановлено по истории событий",
+   "note": ""
+  },
+  {
+   "id": "F05",
+   "key": "bug_issues",
+   "group": "Дефекты",
+   "label": "Задачи с меткой bug (за всё время)",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues?q=label:bug",
+   "method": "Подсчёт задач с меткой bug",
+   "reliability": "точно",
+   "note": "Дефекты в GitHub меткой bug не оформлялись"
+  },
+  {
+   "id": "F06",
+   "key": "in_progress",
+   "group": "Задачи",
+   "label": "Задачи в работе на конец периода",
+   "value": "нет данных",
+   "unit": "",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/projects",
+   "method": "Требуется значение колонки Status доски GitHub Projects",
+   "reliability": "невозможно восстановить",
+   "note": "Колонки «In Progress» и «Blocked» ведутся на доске GitHub Projects. Публичный REST API показывает только факт смены статуса, но не его значение; история значений через API недоступна, поэтому состояние на конец прошлого периода восстановить нельзя."
+  },
+  {
+   "id": "F07",
+   "key": "blocked",
+   "group": "Задачи",
+   "label": "Заблокированные задачи на конец периода",
+   "value": "нет данных",
+   "unit": "",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/labels",
+   "method": "Метки blocked в репозитории нет; статусы доски недоступны",
+   "reliability": "невозможно восстановить",
+   "note": "Метки «blocked» в репозитории нет. Колонки «In Progress» и «Blocked» ведутся на доске GitHub Projects. Публичный REST API показывает только факт смены статуса, но не его значение; история значений через API недоступна, поэтому состояние на конец прошлого периода восстановить нельзя."
+  },
+  {
+   "id": "F08",
+   "key": "board_status_changes",
+   "group": "Задачи",
+   "label": "Изменения статуса карточек на доске GitHub Projects за период",
+   "value": 0,
+   "unit": "событий",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/issues/events",
+   "method": "События project_v2_item_status_changed",
+   "reliability": "точно",
+   "note": "Значение нового статуса в публичном API не передаётся"
+  },
+  {
+   "id": "F09",
+   "key": "pr_opened",
+   "group": "Pull requests",
+   "label": "Pull requests, открытые за период",
+   "value": 4,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "PR #48",
+     "title": "Create vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/48"
+    },
+    {
+     "ref": "PR #49",
+     "title": "Create vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/49"
+    },
+    {
+     "ref": "PR #50",
+     "title": "Rename verccel.json to vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/50"
+    },
+    {
+     "ref": "PR #51",
+     "title": "ЛЗ 13: PetHome AI Quality Manager + еженедельный отчёт в GitHub Actions",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/51"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/pulls?q=is:pr+created:2026-11-30..2026-12-02",
+   "method": "GitHub REST /pulls, created_at",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F10",
+   "key": "pr_merged",
+   "group": "Pull requests",
+   "label": "Pull requests, слитые (merged) за период",
+   "value": 3,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "PR #48",
+     "title": "Create vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/48"
+    },
+    {
+     "ref": "PR #49",
+     "title": "Create vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/49"
+    },
+    {
+     "ref": "PR #50",
+     "title": "Rename verccel.json to vercel.json",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/50"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/pulls?q=is:pr+is:merged",
+   "method": "GitHub REST /pulls, merged_at",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F11",
+   "key": "pr_open_end",
+   "group": "Pull requests",
+   "label": "Открытые pull requests на конец периода",
+   "value": 2,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "PR #38",
+     "title": "Lab 10: add test coverage to CI",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/38"
+    },
+    {
+     "ref": "PR #51",
+     "title": "ЛЗ 13: PetHome AI Quality Manager + еженедельный отчёт в GitHub Actions",
+     "url": "https://github.com/kokanovaamina93/PetHome/pull/51"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/pulls",
+   "method": "created_at < конца периода и не закрыт до конца периода",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F12",
+   "key": "ci_runs",
+   "group": "CI/CD",
+   "label": "Запуски GitHub Actions за период",
+   "value": 18,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/actions",
+   "method": "GitHub REST /actions/runs, created_at",
+   "reliability": "точно",
+   "note": "Из них не завершены на момент загрузки: 1"
+  },
+  {
+   "id": "F13",
+   "key": "ci_success",
+   "group": "CI/CD",
+   "label": "Успешные запуски GitHub Actions",
+   "value": 16,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/actions?query=is:success",
+   "method": "conclusion = success",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F14",
+   "key": "ci_failure",
+   "group": "CI/CD",
+   "label": "Неуспешные запуски GitHub Actions",
+   "value": 1,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "run 46851960872",
+     "title": "PetHome AI Quality Report (LZ13)",
+     "url": "https://github.com/kokanovaamina93/PetHome/actions/runs/46851960872",
+     "date": "02.12.2026"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/actions?query=is:failure",
+   "method": "conclusion = failure",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F15",
+   "key": "ci_success_rate",
+   "group": "CI/CD",
+   "label": "Доля успешных запусков GitHub Actions",
+   "value": 94.1,
+   "unit": "%",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/actions",
+   "method": "успешные / все завершённые × 100",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F16",
+   "key": "cicd_pipeline",
+   "group": "CI/CD",
+   "label": "Запуски основного конвейера «PetHome CI/CD» (тесты + сборка)",
+   "value": 12,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "PetHome AI Quality Report (LZ13)",
+     "title": "failure: 1"
+    },
+    {
+     "ref": "PetHome AI Quality Report (LZ13)",
+     "title": "in_progress: 1"
+    },
+    {
+     "ref": "PetHome AI Quality Report (LZ13)",
+     "title": "success: 4"
+    },
+    {
+     "ref": "PetHome CI/CD",
+     "title": "success: 12"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/actions/workflows/ci.yml",
+   "method": "name = PetHome CI/CD",
+   "reliability": "точно",
+   "note": "из них неуспешных: 0"
+  },
+  {
+   "id": "F17",
+   "key": "deployments_github",
+   "group": "Развёртывания",
+   "label": "Записи GitHub Deployments API за период",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/deployments",
+   "method": "GitHub REST /deployments",
+   "reliability": "точно",
+   "note": "Vercel не создаёт записи Deployments в этом репозитории"
+  },
+  {
+   "id": "F18",
+   "key": "deployments_vercel",
+   "group": "Развёртывания",
+   "label": "Production-развёртывания Vercel (успешный статус на коммите main)",
+   "value": 3,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "c466d4f",
+     "title": "Merge pull request #50 from kokanovaamina93/kokanovaamina93-patch-11",
+     "url": "https://github.com/kokanovaamina93/PetHome/commit/c466d4f8862027bf0a5989be3c3614dc3b4c658b",
+     "date": "30.11.2026"
+    },
+    {
+     "ref": "3dc15d1",
+     "title": "Merge pull request #49 from kokanovaamina93/kokanovaamina93-patch-10",
+     "url": "https://github.com/kokanovaamina93/PetHome/commit/3dc15d12dde285bb15a9f71355bd563a21e24ba5",
+     "date": "30.11.2026"
+    },
+    {
+     "ref": "0087bea",
+     "title": "Merge pull request #48 from kokanovaamina93/kokanovaamina93-patch-9",
+     "url": "https://github.com/kokanovaamina93/PetHome/commit/0087bea7c2767932c2a2f86d29584b1698d2f2f7",
+     "date": "30.11.2026"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/commits/main",
+   "method": "Коммиты первой линии main + статус контекста Vercel = success",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F19",
+   "key": "main_commits",
+   "group": "Развёртывания",
+   "label": "Коммиты в ветку main за период (первая линия)",
+   "value": 3,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/commits/main",
+   "method": "git log --first-parent origin/main",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F20",
+   "key": "all_commits",
+   "group": "Развёртывания",
+   "label": "Коммиты во всех ветках за период",
+   "value": 13,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/branches",
+   "method": "git log --all",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F21",
+   "key": "tests_total",
+   "group": "Тестирование",
+   "label": "Автотесты PetHome на состоянии main c466d4f (конец периода)",
+   "value": 2,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "test_backend_main_exists",
+     "title": "passed"
+    },
+    {
+     "ref": "test_backend_python_syntax",
+     "title": "passed"
+    }
+   ],
+   "source": "https://github.com/kokanovaamina93/PetHome/tree/c466d4f8862027bf0a5989be3c3614dc3b4c658b/tests",
+   "method": "pytest tests на коммите main (локальный worktree), JUnit XML",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F22",
+   "key": "tests_passed",
+   "group": "Тестирование",
+   "label": "Успешные автотесты",
+   "value": 2,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/tree/c466d4f8862027bf0a5989be3c3614dc3b4c658b/tests",
+   "method": "pytest, статус passed",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F23",
+   "key": "tests_failed",
+   "group": "Тестирование",
+   "label": "Неуспешные автотесты (failed + error)",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/tree/c466d4f8862027bf0a5989be3c3614dc3b4c658b/tests",
+   "method": "pytest, статусы failed/error",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F24",
+   "key": "tests_pass_rate",
+   "group": "Тестирование",
+   "label": "Доля успешных автотестов",
+   "value": 100.0,
+   "unit": "%",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/tree/c466d4f8862027bf0a5989be3c3614dc3b4c658b/tests",
+   "method": "passed / total × 100",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F25",
+   "key": "ai_eval_runs",
+   "group": "Качество ИИ",
+   "label": "Замеры качества ИИ за период",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "https://github.com/kokanovaamina93/PetHome/blob/lab12-ai-recommender/evals/results/2026-11-24_231857_openai_gpt-oss-20b__gold_v2/metrics.json",
+   "method": "Даты прогонов evals вне периода",
+   "reliability": "точно",
+   "note": ""
+  },
+  {
+   "id": "F26",
+   "key": "uat_defects_open",
+   "group": "Дефекты",
+   "label": "Открытые дефекты в трекере ЛЗ 11 (defect_tracker.csv)",
+   "value": 1,
+   "unit": "шт.",
+   "items": [
+    {
+     "ref": "PERF-001",
+     "title": "Медленный ответ каталога при 5000 животных · P1 · Требует анализа · владелец: Не назначен"
+    }
+   ],
+   "source": "data/sources/lz11_defect_tracker.csv (копия ~/Desktop/PetHome_LZ11_Test/docs/uat/defect_tracker.csv)",
+   "method": "Строки со статусом, отличным от «закрыт»",
+   "reliability": "состояние файла на 2026-11-18",
+   "note": "Трекер вне GitHub; дата изменения статуса не ведётся"
+  },
+  {
+   "id": "F27",
+   "key": "incident_actions_due",
+   "group": "Дефекты",
+   "label": "Действия после инцидента со сроком в периоде (action_backlog.csv)",
+   "value": 0,
+   "unit": "шт.",
+   "items": [],
+   "source": "data/sources/lz11_incident_action_backlog.csv (копия ~/Desktop/PetHome_LZ11_Test/docs/incidents/action_backlog.csv)",
+   "method": "Срок в границах периода",
+   "reliability": "статусы — по состоянию файла на 2026-11-18",
+   "note": ""
+  }
+ ],
+ "injection_hits": [],
+ "tests": {
+  "sha": "c466d4f8862027bf0a5989be3c3614dc3b4c658b",
+  "ran_utc": "2026-12-02T09:58:24+00:00",
+  "python": "3.12.16",
+  "exit_code": 0,
+  "total": 2,
+  "passed": 2,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+   {
+    "name": "test_backend_main_exists",
+    "classname": "tests.test_backend",
+    "file": "tests/test_backend.py",
+    "time_s": 0.0,
+    "status": "passed",
+    "message": ""
+   },
+   {
+    "name": "test_backend_python_syntax",
+    "classname": "tests.test_backend",
+    "file": "tests/test_backend.py",
+    "time_s": 0.011,
+    "status": "passed",
+    "message": ""
+   }
+  ],
+  "stdout_tail": "..                                                                       [100%]\n2 passed in 0.02s\n",
+  "source": "https://github.com/kokanovaamina93/PetHome/tree/c466d4f8862027bf0a5989be3c3614dc3b4c658b/tests",
+  "method": "pytest tests на коммите main (локальный worktree), JUnit XML"
+ }
+}

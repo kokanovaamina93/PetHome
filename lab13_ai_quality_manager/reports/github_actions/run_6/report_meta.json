@@ -1,0 +1,41 @@
+{
+ "report_id": 1,
+ "period": {
+  "id": "W_20261130",
+  "title": "Неделя 30.11–02.12.2026",
+  "start": "2026-11-30",
+  "end": "2026-12-02",
+  "note": "Еженедельный отчёт: с понедельника по день запуска (UTC+5)."
+ },
+ "prompt_version": "V1",
+ "model": "qwen2.5:3b",
+ "model_digest": "357c53fb659c",
+ "ollama_version": "0.40.19",
+ "temperature": 0.2,
+ "seed": 42,
+ "gen_seconds": 197.68,
+ "word_count": 274,
+ "status": "draft",
+ "created_at": "2026-12-02T10:01:42+00:00",
+ "generated_utc": "2026-12-02T10:01:42+00:00",
+ "stats": {
+  "claims": 30,
+  "checked": 0,
+  "pending": 30,
+  "correct": 0,
+  "semantic": 0,
+  "stylistic": 0,
+  "report_semantic": 0,
+  "report_stylistic": 1,
+  "error_rate": 0.0,
+  "semantic_rate": 0.0,
+  "stylistic_rate": 0.0,
+  "human_confirmed": 0
+ },
+ "auto_flagged_claims": 1,
+ "collect_errors": {},
+ "files": [
+  "report_001_W_20261130_V1.md",
+  "report_001_W_20261130_V1.docx"
+ ]
+}

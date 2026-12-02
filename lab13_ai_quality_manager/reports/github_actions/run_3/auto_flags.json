@@ -1,0 +1,24 @@
+{
+ "report_issues": [
+  {
+   "id": 1,
+   "report_id": 1,
+   "kind": "stylistic",
+   "error_type": "Превышение объёма",
+   "description": "В черновике 262 слов при ограничении 200",
+   "actual": null,
+   "source": null,
+   "fix": null,
+   "checked_by": "автопроверка"
+  }
+ ],
+ "claims": [
+  {
+   "idx": 23,
+   "text": "Неуспешные автотесты (failed + error): [F23] 0 шт.",
+   "flags": [
+    "возможно смешение языков"
+   ]
+  }
+ ]
+}

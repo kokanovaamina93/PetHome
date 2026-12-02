@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+data/quality_manager.db
+data/raw/repo/
+data/raw/wiki/
+data/cache/worktrees/
+data/ollama.log
+reports/ci/
+.DS_Store

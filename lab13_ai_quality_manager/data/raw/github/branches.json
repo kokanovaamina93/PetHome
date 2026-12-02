@@ -1,0 +1,98 @@
+[
+  {
+    "name": "docs/ABC-1-adr-001",
+    "commit": {
+      "sha": "99a9d8b802424da55c377f29b0888c8800fdc8a9",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/99a9d8b802424da55c377f29b0888c8800fdc8a9"
+    },
+    "protected": false
+  },
+  {
+    "name": "feature/lab10-ci-dora",
+    "commit": {
+      "sha": "ad3c88b368cc7879f1f6e9b9601076819bdd62c8",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/ad3c88b368cc7879f1f6e9b9601076819bdd62c8"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-1",
+    "commit": {
+      "sha": "294361e3ac29807c5fa0aafa19bac5feaea1b779",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/294361e3ac29807c5fa0aafa19bac5feaea1b779"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-2",
+    "commit": {
+      "sha": "86f2cdde804abba2564bb5807501f91797f2a0d0",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/86f2cdde804abba2564bb5807501f91797f2a0d0"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-3",
+    "commit": {
+      "sha": "5ac12fcb04d750a09daa97e95642003438520eed",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/5ac12fcb04d750a09daa97e95642003438520eed"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-4",
+    "commit": {
+      "sha": "424d3535521fb928ef706894a8b1de35bebbc9a9",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/424d3535521fb928ef706894a8b1de35bebbc9a9"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-5",
+    "commit": {
+      "sha": "67f8b84e341e00a09fdc864a5b4e8fcc51dfcc1b",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/67f8b84e341e00a09fdc864a5b4e8fcc51dfcc1b"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-6",
+    "commit": {
+      "sha": "dbcb61b6423960fb386aa34cf367df9a44e7f91a",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/dbcb61b6423960fb386aa34cf367df9a44e7f91a"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-7",
+    "commit": {
+      "sha": "45114222b122cca0fa9b014c74cdd73bb29771d2",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/45114222b122cca0fa9b014c74cdd73bb29771d2"
+    },
+    "protected": false
+  },
+  {
+    "name": "kokanovaamina93-patch-8",
+    "commit": {
+      "sha": "7e9a0ace2326d46c80b03c322ee5b9f05dc05f41",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/7e9a0ace2326d46c80b03c322ee5b9f05dc05f41"
+    },
+    "protected": false
+  },
+  {
+    "name": "lab12-ai-recommender",
+    "commit": {
+      "sha": "ae91cc530e172e1c1e8cff53a97594afb5ff524d",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/ae91cc530e172e1c1e8cff53a97594afb5ff524d"
+    },
+    "protected": false
+  },
+  {
+    "name": "main",
+    "commit": {
+      "sha": "4eafb875aa95b490bb3a11f2832607c3efe07771",
+      "url": "https://api.github.com/repos/kokanovaamina93/PetHome/commits/4eafb875aa95b490bb3a11f2832607c3efe07771"
+    },
+    "protected": true
+  }
+]
