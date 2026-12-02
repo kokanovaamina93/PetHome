@@ -102,14 +102,22 @@ jobs:
           test -n "$(ls reports/ci/*/report_*.docx 2>/dev/null)"
           test -n "$(ls reports/ci/*/report_*.md 2>/dev/null)"
 
-      - name: Job summary
-        if: always()
+      # Полный отчёт на странице Summary: паспорт, факты по группам, тесты, дефекты, CI/CD,
+      # полный текст ИИ, риски (правила по фактам), рекомендации, статус проверки человеком.
+      - name: Publish full report to job Summary
+        if: success()
         run: |
-          cat reports/ci/*/SUMMARY.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Отчёт не сформирован" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          sed -n '1,60p' reports/ci/*/report_*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          dir=$(ls -d reports/ci/*/ | tail -1)
+          python scripts/ci_summary.py "$dir" > /tmp/summary.md
+          cp /tmp/summary.md "${dir}SUMMARY_PAGE.md"
+          cat /tmp/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "Summary: $(wc -c < /tmp/summary.md) байт"
+
+      - name: Summary on failure
+        if: failure()
+        run: |
+          echo "## PetHome AI Quality Report — отчёт не сформирован" >> "$GITHUB_STEP_SUMMARY"
+          echo "Подробности — в логах шагов и в артефакте ollama-log-${{ github.run_number }}." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload report artifact
         if: always()

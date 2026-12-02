@@ -50,6 +50,15 @@ def main() -> int:
     flags = [{"idx": c["idx"], "text": c["text"], "flags": c["auto_flags"]} for c in r["claims"] if c["auto_flags"]]
     (out / "auto_flags.json").write_text(json.dumps({"report_issues": r["issues"], "claims": flags},
                                                     ensure_ascii=False, indent=1), "utf-8")
+    meta = {"report_id": rid, "period": r["period"], "prompt_version": a.prompt,
+            "model": r.get("model"), "model_digest": r.get("model_digest"), "ollama_version": st.get("version"),
+            "temperature": config.LLM_TEMPERATURE, "seed": config.LLM_SEED,
+            "gen_seconds": r.get("gen_seconds"), "word_count": r.get("word_count"),
+            "status": r.get("status"), "created_at": r.get("created_at"),
+            "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "stats": r.get("stats"), "auto_flagged_claims": len(flags),
+            "collect_errors": errors, "files": [p.name for p in files]}
+    (out / "report_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), "utf-8")
     summary = (f"## Черновик отчёта PetHome: {period.title}\n\n"
                f"- Промпт {a.prompt}, модель {r['model']} ({r['model_digest']}), генерация {r['gen_seconds']} с, {r['word_count']} слов\n"
                f"- Утверждений: {r['stats']['claims']}, с автопометками: {len(flags)}\n"
