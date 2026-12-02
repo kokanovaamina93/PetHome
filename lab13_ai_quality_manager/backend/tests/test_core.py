@@ -33,3 +33,12 @@ def test_no_data_flag():
     facts = [{"id": "F06", "label": "В работе", "value": "нет данных", "unit": "", "note": "", "items": []}]
     r = claims.auto_check({"section": "Факты", "text": "[F06] В работе 13 задач"}, facts)
     assert any("нет данных" in f for f in r["flags"])
+
+
+def test_ci_runs_in_progress_do_not_break_grouping():
+    from collections import Counter
+    from app.facts import run_outcome
+    runs = [{"name": "LZ13", "status": "completed", "conclusion": "success"},
+            {"name": "LZ13", "status": "in_progress", "conclusion": None}]
+    by_wf = Counter((r["name"], run_outcome(r)) for r in runs)
+    assert sorted(by_wf.items()) == [(("LZ13", "in_progress"), 1), (("LZ13", "success"), 1)]

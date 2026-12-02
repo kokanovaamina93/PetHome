@@ -80,6 +80,11 @@ def _labels_at(issue: dict, events: list[dict], at: datetime) -> set[str]:
     return labels
 
 
+def run_outcome(run: dict) -> str:
+    """Итог запуска Actions; у незавершённого conclusion = None — берём status (in_progress/queued)."""
+    return run.get("conclusion") or run.get("status") or "unknown"
+
+
 def build_facts(period: config.Period, *, run_tests: bool = True) -> dict:
     fb = FactBook(period)
     p = period
@@ -195,7 +200,7 @@ def build_facts(period: config.Period, *, run_tests: bool = True) -> dict:
     fb.add("ci_success_rate", "Доля успешных запусков GitHub Actions",
            round(100 * len(ok) / len(done), 1) if done else NO_DATA, f"{R}/actions",
            "успешные / все завершённые × 100", unit="%", group="CI/CD")
-    by_wf = Counter((r["name"], r["conclusion"]) for r in p_runs)
+    by_wf = Counter((r["name"], run_outcome(r)) for r in p_runs)
     wf_items = [{"ref": name, "title": f"{concl}: {n}"} for (name, concl), n in sorted(by_wf.items())]
     cicd = [r for r in p_runs if r["name"] == "PetHome CI/CD"]
     cicd_bad = [r for r in cicd if r["conclusion"] == "failure"]

@@ -39,7 +39,9 @@ def weekly_series() -> list[dict]:
             "prs_merged": sum(facts._in(_dt(x.get("merged_at")), p) for x in pulls),
             "ci_success": sum(r["conclusion"] == "success" for r in wr),
             "ci_failure": sum(r["conclusion"] == "failure" for r in wr),
-            "ci_rate": round(100 * sum(r["conclusion"] == "success" for r in wr) / len(wr), 1) if wr else None,
+            "ci_rate": (round(100 * sum(r["conclusion"] == "success" for r in wr)
+                             / sum(r.get("status") == "completed" for r in wr), 1)
+                        if any(r.get("status") == "completed" for r in wr) else None),
         })
     return out
 
